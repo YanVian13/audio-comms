@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Audio Telegraph"
+version = "1.0.0"
+id = "artifacts/audio-telegraph"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21811
+
+[services.development]
+run = "pnpm --filter @workspace/audio-telegraph run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/audio-telegraph", "run", "build" ]
+publicDir = "artifacts/audio-telegraph/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21811"
+BASE_PATH = "/"
